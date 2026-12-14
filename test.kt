@@ -1,5 +1,4 @@
 fun hourSpread(hours: List<Int>): Int {
-    var i = 1
     var maxInt = hours[0]
     var minInt = hours[0]
     if (hours.size == 1) {
