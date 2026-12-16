@@ -1,4 +1,4 @@
-package com.example.wordlearning.data   // match your package
+package com.example.wordlearning.data   // package is like a big folder
 
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
