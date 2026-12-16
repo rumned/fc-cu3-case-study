@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.wordlearning.ui.HomeFragment"
+        android:label="Home">
+        <action
+            android:id="@+id/action_home_to_details"
+            app:destination="@id/wordDetailsFragment" />
+        <action
+            android:id="@+id/action_home_to_addEdit"
+            app:destination="@id/addEditWordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/wordDetailsFragment"
+        android:name="com.example.wordlearning.ui.WordDetailsFragment"
+        android:label="Word Details">
+        <argument
+            android:name="wordId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_details_to_addEdit"
+            app:destination="@id/addEditWordFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addEditWordFragment"
+        android:name="com.example.wordlearning.ui.AddEditWordFragment"
+        android:label="Add / Update Word">
+        <argument
+            android:name="wordId"
+            android:defaultValue="-1"
+            app:argType="integer" />
+    </fragment>
+</navigation>
