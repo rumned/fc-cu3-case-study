@@ -5,6 +5,8 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.wordlearning.data.Word
+import com.example.wordlearning.databinding.ItemWordBinding
 
 class WordAdapter(
     private val onItemClicked: (Word) -> Unit

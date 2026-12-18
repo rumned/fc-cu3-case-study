@@ -35,7 +35,7 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         adapter = WordAdapter { word ->
-            findNavController().navigate(R.id.detailsFragment, bundleOf("wordId" to word.id))
+            findNavController().navigate(R.id.action_home_to_details, bundleOf("wordId" to word.id))
         }
         binding.recyclerView.adapter = adapter
         binding.recyclerView.layoutManager =
@@ -55,7 +55,7 @@ class HomeFragment : Fragment() {
         binding.searchEditText.doAfterTextChanged { updateList() }
         binding.sortButton.setOnClickListener { showSortDialog() }
         binding.addButton.setOnClickListener {
-            findNavController().navigate(R.id.addWordFragment)
+            findNavController().navigate(R.id.action_home_to_addEdit)
         }
 
         viewModel.allWords.observe(viewLifecycleOwner) { updateList() }
