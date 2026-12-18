@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Colors taken from the mock-ups in the portal -->
+    <color name="primary">#2196F3</color>
+    <color name="accent">#03A9F4</color>
+    <color name="danger">#D0101A</color>
+    <color name="background_list">#E8EBF4</color>
+    <color name="search_box">#E8EBF4</color>
+    <color name="empty_icon">#857B7B</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
 </resources>

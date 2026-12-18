@@ -1,3 +1,60 @@
 <resources>
-    <string name="app_name">WordLearning</string>
+    <string name="app_name">Word Learning</string>
+
+    <!-- Screen titles -->
+    <string name="title_word_details">Word Details</string>
+    <string name="title_add_word">Add New Word</string>
+    <string name="title_update_word">Update Word</string>
+
+    <!-- Home -->
+    <string name="hint_search">Search</string>
+    <string name="cd_sort">Sort words</string>
+    <string name="action_add_new">Add New</string>
+    <string name="tab_new_word">New Word</string>
+    <string name="tab_completed_word">Completed Word</string>
+    <string name="label_definition">Definition:</string>
+
+    <!-- Empty states -->
+    <string name="empty_new_words">You have no word yet</string>
+    <string name="empty_completed_words">No completed words yet</string>
+    <string name="empty_search_results">No words match your search</string>
+
+    <!-- Sort dialog -->
+    <string name="sort_order">Sort order</string>
+    <string name="sort_ascending">Ascending</string>
+    <string name="sort_descending">Descending</string>
+    <string name="sort_by">Sort by</string>
+    <string name="sort_by_title">Title</string>
+    <string name="sort_by_date">Date</string>
+    <string name="action_done_caps">DONE</string>
+
+    <!-- Details + form -->
+    <string name="action_done">Done</string>
+    <string name="action_update">Update</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_add">Add</string>
+    <string name="label_title">Title</string>
+    <string name="label_meaning">Meaning</string>
+    <string name="label_synonym">Synonym</string>
+    <string name="label_synonyms">Synonyms</string>
+    <string name="label_details">Details</string>
+
+    <!-- Confirmation dialogs -->
+    <string name="dialog_title_are_you_sure">Are you sure?</string>
+    <string name="dialog_message_delete">You want to delete this word? Action can not be undone.</string>
+    <string name="dialog_message_complete">Do you want to move this word to completed list</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_yes">Yes</string>
+    <string name="action_no">No</string>
+
+    <!-- Messages -->
+    <string name="message_word_added">Word added</string>
+    <string name="message_word_updated">Word updated</string>
+    <string name="message_word_deleted">Word deleted</string>
+    <string name="message_word_completed">Moved to Completed</string>
+
+    <!-- Errors -->
+    <string name="error_title_required">Title is required</string>
+    <string name="error_meaning_required">Meaning is required</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
 </resources>

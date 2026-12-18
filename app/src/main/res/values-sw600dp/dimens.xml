@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablets: more padding at the sides and 2 columns in word list -->
+    <dimen name="screen_padding">48dp</dimen>
+    <integer name="span_count">2</integer>
+</resources>
