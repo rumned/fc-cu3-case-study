@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One form for both Add and Update. The header and button text are set in code. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/screenTitle"
+        style="@style/ScreenHeader"
+        android:text="@string/title_add_word" />
+
+    <!-- The fields scroll, so the form also works in landscape / with the keyboard open -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <TextView style="@style/FormLabel" android:text="@string/label_title" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/titleLayout"
+                style="@style/FormField">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/titleEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_title"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/FormLabel" android:text="@string/label_meaning" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/meaningLayout"
+                style="@style/FormField">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/meaningEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_meaning"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/FormLabel" android:text="@string/label_synonyms" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/synonymsLayout"
+                style="@style/FormField">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/synonymsEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/label_synonym"
+                    android:inputType="text" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/FormLabel" android:text="@string/label_details" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/detailsLayout"
+                style="@style/FormField">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/detailsEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:hint="@string/label_details"
+                    android:inputType="textMultiLine"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/saveButton"
+        style="@style/PrimaryButton"
+        android:text="@string/action_add" />
+</LinearLayout>
