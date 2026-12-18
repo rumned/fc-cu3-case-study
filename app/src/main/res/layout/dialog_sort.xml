@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <RadioGroup android:id="@+id/sortByGroup"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <RadioButton android:id="@+id/titleRadio" android:text="Title"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <RadioButton android:id="@+id/dateRadio" android:text="Date"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </RadioGroup>
+
+    <RadioGroup android:id="@+id/orderGroup"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+        <RadioButton android:id="@+id/ascendingRadio" android:text="Ascending"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <RadioButton android:id="@+id/descendingRadio" android:text="Descending"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </RadioGroup>
+</LinearLayout>
