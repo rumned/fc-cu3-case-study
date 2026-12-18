@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <integer name="span_count">1</integer>
+    <!-- Phones: 16dp padding and 1 column in word list -->
     <dimen name="screen_padding">16dp</dimen>
+    <integer name="span_count">1</integer>
 </resources>
