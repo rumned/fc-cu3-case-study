@@ -29,13 +29,13 @@
                 <Button
                     android:id="@+id/doneButton"
                     style="@style/ActionButton"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="18dp"
                     android:text="@string/action_done" />
 
                 <Button
                     android:id="@+id/updateButton"
                     style="@style/ActionButton"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="18dp"
                     android:text="@string/action_update" />
 
                 <Button
@@ -51,6 +51,7 @@
                 android:layout_marginTop="24dp"
                 android:textColor="@color/black"
                 android:textSize="22sp"
+                android:textStyle="bold"
                 tools:text="Hello" />
 
             <TextView style="@style/DetailLabel" android:text="@string/label_meaning" />
