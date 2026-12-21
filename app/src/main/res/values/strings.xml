@@ -42,7 +42,7 @@
     <!-- Confirmation dialogs -->
     <string name="dialog_title_are_you_sure">Are you sure?</string>
     <string name="dialog_message_delete">You want to delete this word? Action can not be undone.</string>
-    <string name="dialog_message_complete">Do you want to move this word to completed list</string>
+    <string name="dialog_message_complete">Do you want to move this word to completed list?</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_yes">Yes</string>
     <string name="action_no">No</string>
