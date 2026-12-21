@@ -22,8 +22,8 @@ class WordAdapter(
 
     override fun onBindViewHolder(holder: WordViewHolder, position: Int) {
         val word = getItem(position)
-        holder.binding.titleText.text = word.title
-        holder.binding.meaningText.text = "Definition: ${word.meaning}"
+        holder.binding.wordTitle.text = word.title
+        holder.binding.wordMeaning.text = word.meaning
         holder.binding.root.setOnClickListener { onItemClicked(word) }
     }
 

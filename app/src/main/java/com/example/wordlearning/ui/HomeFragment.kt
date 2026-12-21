@@ -77,16 +77,31 @@ class HomeFragment : Fragment() {
 
     private fun showSortDialog() {
         val dialog = DialogSortBinding.inflate(layoutInflater)
-        dialog.sortByGroup.check(if (viewModel.sortByTitle) R.id.titleRadio else R.id.dateRadio)
-        dialog.orderGroup.check(if (viewModel.ascending) R.id.ascendingRadio else R.id.descendingRadio)
+        if (viewModel.sortByTitle)
+        {
+            dialog.radioTitle.isChecked = true
+        }
+        else
+        {
+            dialog.radioDate.isChecked = true
+        }
+
+        if (viewModel.ascending)
+        {
+            dialog.radioAscending.isChecked = true
+        }
+        else
+        {
+            dialog.radioDescending.isChecked = true
+        }
 
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Sort by")
             .setView(dialog.root)
             .setNegativeButton("Cancel", null)
             .setPositiveButton("OK") { _, _ ->
-                viewModel.sortByTitle = dialog.titleRadio.isChecked
-                viewModel.ascending = dialog.ascendingRadio.isChecked
+                viewModel.sortByTitle = dialog.radioTitle.isChecked
+                viewModel.ascending = dialog.radioAscending.isChecked
                 updateList()
             }
             .show()
