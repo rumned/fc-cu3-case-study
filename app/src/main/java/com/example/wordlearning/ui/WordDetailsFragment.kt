@@ -10,6 +10,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import android.content.res.ColorStateList
+import androidx.core.content.ContextCompat
+import com.example.wordlearning.databinding.DialogConfirmBinding
 import com.example.wordlearning.R
 import com.example.wordlearning.WordApplication
 import com.example.wordlearning.data.Word
@@ -52,7 +55,7 @@ class WordDetailsFragment : Fragment()
         }
 
         binding.doneButton.setOnClickListener {
-            confirm(getString(R.string.dialog_message_complete), getString(R.string.action_yes), getString(R.string.action_no)) {
+            confirm(getString(R.string.dialog_message_complete), getString(R.string.action_yes), getString(R.string.action_no), isDanger = false, confirmOnLeft = true) {
                 val word = currentWord ?: return@confirm
                 saveChange(getString(R.string.message_word_completed)) {
                     viewModel.updateWord(word.copy(isCompleted = true))
@@ -88,13 +91,44 @@ class WordDetailsFragment : Fragment()
      * Reusable "Are you sure?" dialog for both Done and Delete (DRY).
      * onYes is only run if the user presses the confirm button.
      */
-    private fun confirm(message: String, yesText: String, noText: String, onYes: () -> Unit) {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.dialog_title_are_you_sure)
-            .setMessage(message)
-            .setNegativeButton(noText, null)
-            .setPositiveButton(yesText) { _, _ -> onYes() }
-            .show()
+    private fun confirm(
+        message: String,
+        yesText: String,
+        noText: String,
+        isDanger: Boolean = true,
+        confirmOnLeft: Boolean = false,
+        onYes: () -> Unit
+    ) {
+        val dialogBinding = DialogConfirmBinding.inflate(layoutInflater)
+        dialogBinding.confirmMessage.text = message
+        dialogBinding.cancelButton.text = noText
+        dialogBinding.confirmButton.text = yesText
+
+        if (!isDanger) {
+            dialogBinding.confirmButton.backgroundTintList =
+                ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.accent))
+        }
+
+        // Move the confirm button to the front of the row (left side)
+        if (confirmOnLeft) {
+            dialogBinding.buttonRow.removeView(dialogBinding.confirmButton)
+            dialogBinding.buttonRow.addView(dialogBinding.confirmButton, 0)
+        }
+
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setView(dialogBinding.root)
+            .create()
+
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        dialogBinding.cancelButton.setOnClickListener { dialog.dismiss() }
+        dialogBinding.confirmButton.setOnClickListener {
+            dialog.dismiss()
+            onYes()
+        }
+        dialog.show()
+        // Make the popup 85% as wide a screen so it's not too big
+        dialog.window?.setLayout((resources.displayMetrics.widthPixels * 0.85).toInt(), ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
     /** Runs a database change, then goes back to Home. Shows an error if it fails. */
